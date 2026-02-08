@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+h1 { color: #ff4d6d; }
+.question { font-size: 18px; margin: 20px 0; }
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px;
+  margin: 8px 0;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #e63950; }
+.result {
+  font-size: 22px;
+  color: #ff4d6d;
+  margin-top: 15px;
+}
+.gift {
+  background: #fff0f4;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 17px;
+}
+.revealed {
+  background: #ff4d6d;
+  color: white;
+}
+.small {
+  font-size: 14px;
+  color: #666;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>💘 Hari Priya, How Big Is Your Love?</h1>
+  <div id="content"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "If I’m sad, what will you do?",
+    a: [
+      {t:"Hold you tight 🤍", s:25},
+      {t:"Listen patiently 🥺", s:20},
+      {t:"Cheer you up 😅", s:15}
+    ]
+  },
+  {
+    q: "What am I to you?",
+    a: [
+      {t:"My forever ♾️", s:25},
+      {t:"My safe place 🏡", s:20},
+      {t:"Someone special 💖", s:15}
+    ]
+  },
+  {
+    q: "How strong is your love?",
+    a: [
+      {t:"Unbreakable ❤️‍🔥", s:25},
+      {t:"Very strong 💕", s:20},
+      {t:"Growing everyday 🌱", s:15}
+    ]
+  },
+  {
+    q: "Will you choose me again?",
+    a: [
+      {t:"Every lifetime 😭❤️", s:25},
+      {t:"Always 💖", s:20},
+      {t:"Yes 😊", s:15}
+    ]
+  }
+];
+
+let i = 0, score = 0;
+const content = document.getElementById("content");
+
+function showQ() {
+  let q = questions[i];
+  content.innerHTML = `<div class="question">${q.q}</div>`;
+  q.a.forEach(ans=>{
+    let b=document.createElement("button");
+    b.innerText=ans.t;
+    b.onclick=()=>{score+=ans.s;i++; i<questions.length?showQ():showResult();};
+    content.appendChild(b);
+  });
+}
+
+function showResult() {
+  let percent = Math.min(score,100);
+  content.innerHTML = `
+    <div class="result">💖 Love Level: ${percent}% 💖</div>
+    <p class="small">Hari Priya, this love is real, warm, and full of care.</p>
+    <button onclick="showGifts()">🎁 Tap to Open Your Gifts 🎁</button>
+  `;
+}
+
+function showGifts() {
+  content.innerHTML = `
+    <h1>💝 4 Little Surprises for You</h1>
+
+    <div class="gift" onclick="reveal(this,'🎁 Gift 1: A perfume set — so every time you use it, you remember me 🌸')">
+      🎀 Tap to reveal Gift 1
+    </div>
+
+    <div class="gift" onclick="reveal(this,'🎁 Gift 2: A heat pack for your period days — I want you comfortable always 🥺❤️')">
+      🎀 Tap to reveal Gift 2
+    </div>
+
+    <div class="gift" onclick="reveal(this,'🎁 Gift 3: Cute stationeries for your daily life, studies & dreams ✏️📒')">
+      🎀 Tap to reveal Gift 3
+    </div>
+
+    <div class="gift" onclick="reveal(this,'🎁 Gift 4: Essentials like tissues & eye mask — I think about your small needs too 😌')">
+      🎀 Tap to reveal Gift 4
+    </div>
+
+    <button onclick="finalQuestion()">💌 One Last Question</button>
+  `;
+}
+
+function reveal(el,text){
+  el.innerText=text;
+  el.classList.add("revealed");
+}
+
+function finalQuestion() {
+  content.innerHTML = `
+    <h1>💖 Hari Priya 💖</h1>
+    <p class="question">Will you be my Valentine? 🌹</p>
+
+    <button onclick="yesAnswer()">Yes ❤️</button>
+    <button onclick="yesAnswer()">Always Yes 😭❤️</button>
+
+    <p class="small">From someone who loves you endlessly</p>
+  `;
+}
+
+function yesAnswer() {
+  content.innerHTML = `
+    <h1>💘 Yayyy!</h1>
+    <p class="question">
+      You just made me the happiest person ❤️<br>
+      Happy Valentine’s Day, Hari Priya 🌹
+    </p>
+    <p class="small">Today, tomorrow, always — it’s you.</p>
+  `;
+}
+
+showQ();
+</script>
+</body>
+</html>
